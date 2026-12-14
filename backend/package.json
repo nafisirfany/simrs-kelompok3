@@ -1,0 +1,19 @@
+{
+  "name": "simrs-kelompok3-backend",
+  "version": "1.0.0",
+  "description": "REST API SIMRS Kelompok 3 (MySQL 8.0+ InnoDB, RBAC, Transaksi Konkurensi)",
+  "type": "module",
+  "main": "src/server.js",
+  "scripts": {
+    "start": "node src/server.js",
+    "dev": "node --watch src/server.js",
+    "db:seed": "node src/db/setupDatabase.js",
+    "test": "node --test tests/*.test.js"
+  },
+  "dependencies": {
+    "cors": "^2.8.5",
+    "dotenv": "^16.4.7",
+    "express": "^4.21.2",
+    "mysql2": "^3.11.5"
+  }
+}
