@@ -5,10 +5,18 @@ import apiRoutes from './routes/api.js';
 export function createApp() {
   const app = express();
 
-  const corsOrigin = process.env.CORS_ORIGIN || 'http://localhost:5173';
+  const rawCors = (process.env.CORS_ORIGIN || 'http://localhost:5173').trim();
+  const corsOrigins =
+    rawCors === '*'
+      ? true
+      : rawCors
+          .split(',')
+          .map((o) => o.trim().replace(/\/+$/, ''))
+          .filter(Boolean);
+
   app.use(
     cors({
-      origin: corsOrigin.split(',').map((o) => o.trim()),
+      origin: corsOrigins,
       credentials: true,
     })
   );

@@ -8,17 +8,38 @@ const __dirname = path.dirname(__filename);
 
 dotenv.config({ path: path.resolve(__dirname, '../../.env') });
 
+export function buildMysqlConnectionOptions(includeDatabase = true) {
+  const host = process.env.DB_HOST || '127.0.0.1';
+  const useSsl = process.env.DB_SSL === 'true';
+  const allowPublicKey =
+    process.env.DB_ALLOW_PUBLIC_KEY_RETRIEVAL !== undefined
+      ? process.env.DB_ALLOW_PUBLIC_KEY_RETRIEVAL === 'true'
+      : true;
+
+  const opts = {
+    host,
+    port: Number(process.env.DB_PORT || 3306),
+    user: process.env.DB_USER || 'root',
+    password: process.env.DB_PASSWORD || '',
+    decimalNumbers: true,
+    dateStrings: true,
+    allowPublicKeyRetrieval: allowPublicKey,
+  };
+
+  if (includeDatabase) {
+    opts.database = process.env.DB_NAME || 'db_rs_kelompok3';
+  }
+  if (useSsl) {
+    opts.ssl = { rejectUnauthorized: false };
+  }
+  return opts;
+}
+
 const dbConfig = {
-  host: process.env.DB_HOST || '127.0.0.1',
-  port: Number(process.env.DB_PORT || 3306),
-  user: process.env.DB_USER || 'root',
-  password: process.env.DB_PASSWORD || '',
-  database: process.env.DB_NAME || 'db_rs_kelompok3',
+  ...buildMysqlConnectionOptions(true),
   waitForConnections: true,
   connectionLimit: Number(process.env.DB_CONNECTION_LIMIT || 10),
   queueLimit: 0,
-  decimalNumbers: true,
-  dateStrings: true,
 };
 
 let pool = mysql.createPool(dbConfig);
